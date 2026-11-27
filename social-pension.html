@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Pension Waitlist | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html" class="active">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Social Pension Waitlist</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="stats-4">
+        <div class="stat c-green">
+          <div class="ico"></div>
+          <p class="label">Active Social Pensioners</p>
+          <p class="num">982</p>
+          <p class="sub">DSWD-funded slots</p>
+        </div>
+        <div class="stat c-brown">
+          <div class="ico"></div>
+          <p class="label">Waitlisted Applicants</p>
+          <p class="num">532</p>
+          <p class="sub">Queued candidates</p>
+        </div>
+        <div class="stat c-red">
+          <div class="ico"></div>
+          <p class="label">Open Vacancies</p>
+          <p class="num">5</p>
+          <p class="sub">Vacancies available</p>
+        </div>
+        <div class="stat c-blue">
+          <div class="ico"></div>
+          <p class="label">DSWD Quota</p>
+          <p class="num">987</p>
+          <p class="sub">Approved slots · FY 2026</p>
+        </div>
+      </div>
+
+      <div class="alert">
+        <div class="ico"></div>
+        <div class="txt">
+          <b>2 Active Pensioner Vacancies Opened</b>
+          <span>Josefina Castillo (Deceased) and Elena Fernandez (Transferred) have opened slots. Promote the top waitlisted seniors using DSWD age, indigency, wait-time, and vulnerability rules.</span>
+        </div>
+        <div class="box"><b>2</b><small>Vacant Slots</small></div>
+        <div class="box"><b>5</b><small>Top Queued</small></div>
+        <a class="btn btn-primary" href="#">Promote Next Top 2</a>
+      </div>
+
+      <div class="card">
+        <div class="tabs" style="padding-top:8px">
+          <a class="tab" href="#">Waitlist<br>Queue</a>
+          <a class="tab on" href="#">Active Pensioners<br>Masterlist</a>
+          <a class="btn" href="#">Reallocation History</a>
+          <a class="btn" href="#">Export DSWD Report</a>
+          <a class="btn" href="#">Current Slot Holders</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Rank #</th><th>SC-ID</th><th>Full Name</th><th>Barangay</th><th>Age</th>
+                <th>Indigency Status</th><th>Date Waitlisted</th><th>Priority</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><span class="rank">1</span></td><td class="id">SC-10108</td>
+                <td class="nm"><b>Teodora Aquino</b><span class="vf">Vulnerability factor</span></td>
+                <td>Brgy. 3 - San Roque</td><td><b>82</b></td>
+                <td><span class="tag s-level1">Level 1 · Indigent</span></td>
+                <td class="date">Aug 11, 2025</td>
+                <td><span class="prio"><i style="--w:98%"></i>98</span></td>
+                <td><a class="btn btn-primary" href="#">Promote</a></td>
+              </tr>
+              <tr>
+                <td><span class="rank">2</span></td><td class="id">SC-10110</td>
+                <td class="nm"><b>Gregorio Salonga</b><span class="vf">Vulnerability factor</span></td>
+                <td>Brgy. 1 - Poblacion</td><td><b>80</b></td>
+                <td><span class="tag s-level1">Level 1 · Indigent</span></td>
+                <td class="date">Aug 25, 2025</td>
+                <td><span class="prio"><i style="--w:94%"></i>94</span></td>
+                <td><span class="queued-txt">Queued</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank">3</span></td><td class="id">SC-10112</td>
+                <td class="nm"><b>Milagros Dizon</b><span class="vf">Vulnerability factor</span></td>
+                <td>Brgy. 5 - Mabini</td><td><b>79</b></td>
+                <td><span class="tag s-level1">Level 1 · Indigent</span></td>
+                <td class="date">Sep 21, 2025</td>
+                <td><span class="prio"><i style="--w:91%"></i>91</span></td>
+                <td><span class="queued-txt">Queued</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank">4</span></td><td class="id">SC-10115</td>
+                <td class="nm"><b>Pedro Santos</b><span class="vf">Vulnerability factor</span></td>
+                <td>Brgy. 2 - Sta. Cruz</td><td><b>78</b></td>
+                <td><span class="tag s-level1">Level 1 · Indigent</span></td>
+                <td class="date">Oct 3, 2025</td>
+                <td><span class="prio"><i style="--w:89%"></i>89</span></td>
+                <td><span class="queued-txt">Queued</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank">5</span></td><td class="id">SC-10118</td>
+                <td class="nm"><b>Rosario Mendoza</b><span class="vf">Vulnerability factor</span></td>
+                <td>Brgy. 4 - Bagong Silang</td><td><b>77</b></td>
+                <td><span class="tag s-level1">Level 1 · Indigent</span></td>
+                <td class="date">Oct 18, 2025</td>
+                <td><span class="prio"><i style="--w:87%"></i>87</span></td>
+                <td><span class="queued-txt">Queued</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

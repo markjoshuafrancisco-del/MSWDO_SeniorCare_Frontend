@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Overview (View Only) | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard-view-only.html" class="active">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Dashboard Overview</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-view"><i></i>VIEW ONLY</span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>Mayor/Council</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="dash">
+
+        <div class="card panel">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow">Total financial &amp; social aid disbursed</p>
+              <p class="big-money">4,238,600 <span>₱</span></p>
+              <p class="note">Disbursed to residents across Camaligan Municipality from January to this month.</p>
+            </div>
+            <select class="select wide" aria-label="Period">
+              <option>Month</option>
+              <option>Quarter</option>
+              <option>Year</option>
+            </select>
+          </div>
+
+          <hr>
+
+          <h3 class="sec-title">Where the funds went</h3>
+
+          <div class="fund" style="--bc:#e8691e;--lt:#f6c4a8;--w:66%">
+            <div class="fund-head"><b class="mono">₱2,132,500</b><span>Emergency Cash / AICS</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="fund" style="--bc:#2ba66b;--lt:#a9dcc4;--w:39%">
+            <div class="fund-head"><b class="mono">₱1,145,600</b><span>Medical Aid</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="fund" style="--bc:#5f2d87;--lt:#cfb5dc;--w:31%">
+            <div class="fund-head"><b class="mono">₱960,500</b><span>Burial &amp; Transport Assistance</span></div>
+            <div class="bar"><span></span></div>
+          </div>
+          <p class="more">⌄</p>
+
+          <hr>
+
+          <div class="util-head"><b>Budget utilisation</b><b>78%</b></div>
+          <div class="bar util" style="--bc:#f6d55c;--lt:#f1efe7;--w:78%"><span></span></div>
+          <p class="note">₱4,238,600 of ₱5,430,000 allocated for September</p>
+        </div>
+
+        <div class="stack">
+          <div class="stat c-blue">
+            <div class="ico"></div>
+            <p class="label">Total Registered Seniors</p>
+            <p class="num">3,029</p>
+            <p class="sub">12 new this month</p>
+          </div>
+          <div class="stat c-brown">
+            <div class="ico"></div>
+            <p class="label">Indigent Seniors</p>
+            <p class="num">1,515</p>
+            <p class="sub">50.0% of total</p>
+          </div>
+          <div class="stat c-green">
+            <div class="ico"></div>
+            <p class="label">Active Social Pensioners</p>
+            <p class="num">982</p>
+            <p class="sub">DSWD-funded slots</p>
+          </div>
+          <div class="stat c-purple">
+            <div class="ico"></div>
+            <p class="label">Waitlisted</p>
+            <p class="num">532</p>
+            <p class="sub">5 vacancies open</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

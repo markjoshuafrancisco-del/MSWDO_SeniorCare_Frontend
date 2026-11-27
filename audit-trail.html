@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Trail | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html" class="active">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Audit Logs &amp; Reports</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="seg">
+        <a href="audit-logs.html">Analytics</a>
+        <a class="on" href="audit-trail.html">Audit Trail</a>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>System Audit Trail</h2>
+            <small>All user actions are logged with timestamp, IP address, and role</small>
+          </div>
+          <input class="input" type="text" placeholder="Filter by user, action or ID..." aria-label="Filter audit trail">
+          <select class="input-select" aria-label="Action type">
+            <option>All Actions</option>
+            <option>Payout</option>
+            <option>Duplicate</option>
+            <option>Assistance</option>
+            <option>Registry</option>
+            <option>Pension</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>Log ID</th><th>User</th><th>Role</th><th>Action</th><th>Module</th><th>IP Address</th><th>Timestamp</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="id">LOG-5512</td><td>Social Worker A</td><td><span class="tag s-approved">MSWDO Staff</span></td><td>Disbursed Medical Aid #AID-2042 to Lourdes Reyes</td><td><span class="tag t-medical">Assistance</span></td><td>192.168.1.15</td><td class="date">Sep 15, 2026 · 09:15 AM</td></tr>
+              <tr><td class="id">LOG-5511</td><td>Admin B. Cruz</td><td><span class="tag s-flagged">Administrator</span></td><td>Promoted 2 seniors for pension document verification</td><td><span class="tag s-sched">Pension</span></td><td>192.168.1.12</td><td class="date">Sep 15, 2026 · 09:01 AM</td></tr>
+              <tr><td class="id">LOG-5510</td><td>Social Worker A</td><td><span class="tag s-approved">MSWDO Staff</span></td><td>Registered Walk-In SC-10005 (Carmen Bautista)</td><td><span class="tag t-nonmon">Registry</span></td><td>192.168.1.15</td><td class="date">Sep 15, 2026 · 08:45 AM</td></tr>
+              <tr><td class="id">LOG-5509</td><td>Maria Santos</td><td><span class="tag s-approved">MSWDO Staff</span></td><td>Merged duplicate profiles DUP-001</td><td><span class="tag s-level1">Duplicates</span></td><td>192.168.1.20</td><td class="date">Sep 15, 2026 · 08:30 AM</td></tr>
+              <tr><td class="id">LOG-5508</td><td>Admin B. Cruz</td><td><span class="tag s-flagged">Administrator</span></td><td>Generated monthly disbursement report</td><td><span class="tag s-queued">Reports</span></td><td>192.168.1.12</td><td class="date">Sep 15, 2026 · 08:00 AM</td></tr>
+              <tr><td class="id">LOG-5507</td><td>Exec. Viewer J. Reyes</td><td><span class="tag s-sched">Executive</span></td><td>Viewed executive analytics dashboard</td><td><span class="tag s-approved">Dashboard</span></td><td>10.0.0.5</td><td class="date">Sep 15, 2026 · 07:55 AM</td></tr>
+              <tr><td class="id">LOG-5506</td><td>Social Worker A</td><td><span class="tag s-approved">MSWDO Staff</span></td><td>Confirmed payout SC-10001 — ₱2,000</td><td><span class="tag s-active">Payout</span></td><td>192.168.1.15</td><td class="date">Sep 14, 2026 · 04:12 PM</td></tr>
+              <tr><td class="id">LOG-5505</td><td>Admin B. Cruz</td><td><span class="tag s-flagged">Administrator</span></td><td>Rejected duplicate entry DUP-003</td><td><span class="tag s-level1">Duplicates</span></td><td>192.168.1.12</td><td class="date">Sep 14, 2026 · 03:47 PM</td></tr>
+              <tr><td class="id">LOG-5504</td><td>Maria Santos</td><td><span class="tag s-approved">MSWDO Staff</span></td><td>Updated senior profile SC-10018 contact info</td><td><span class="tag t-nonmon">Registry</span></td><td>192.168.1.20</td><td class="date">Sep 14, 2026 · 02:30 PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

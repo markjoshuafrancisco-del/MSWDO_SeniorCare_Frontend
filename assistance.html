@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistance &amp; AICS Management | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html" class="active">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Assistance &amp; AICS<br>Management</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="stats-4">
+        <div class="stat c-blue">
+          <div class="ico"></div>
+          <p class="label">Total Applications</p>
+          <p class="num">248</p>
+          <p class="sub">Sep 2026</p>
+        </div>
+        <div class="stat c-amber">
+          <div class="ico"></div>
+          <p class="label">Pending Review</p>
+          <p class="num">34</p>
+          <p class="sub">Requires action</p>
+        </div>
+        <div class="stat" style="--c:#7c3aed;--ci:#f5eefd">
+          <div class="ico"></div>
+          <p class="label">Approved / Scheduled</p>
+          <p class="num">89</p>
+          <p class="sub">Awaiting payout</p>
+        </div>
+        <div class="stat c-green">
+          <div class="ico"></div>
+          <p class="label">Disbursed This Month</p>
+          <p class="num">125</p>
+          <p class="sub">₱287,500 total</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="tabs">
+          <a class="tab on" href="#">ALL <span class="chip">8</span></a>
+          <a class="tab" href="#">MEDICAL ASSISTANCE <span class="chip">3</span></a>
+          <a class="tab" href="#">EMERGENCY CASH (AICS) <span class="chip">3</span></a>
+          <a class="tab" href="#">NON-MONETARY AID <span class="chip">2</span></a>
+          <a class="btn btn-primary" href="#" style="margin-left:16px">+ &nbsp;New Application</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Aid ID</th><th>Senior Citizen</th><th>Barangay</th><th>Aid Type</th>
+                <th>Amount</th><th>Date</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="id">AID-2042</td>
+                <td class="nm"><b>Lourdes Reyes</b><small>SC-10001</small></td>
+                <td>Brgy. 2 - Sta. Cruz</td>
+                <td><span class="tag t-medical">Medical Assistance</span></td>
+                <td class="amt">₱1,500</td><td class="date">Sep 12, 2026</td>
+                <td><span class="tag s-disbursed dotted">Disbursed</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2041</td>
+                <td class="nm"><b>Roberto Dela Cruz</b><small>SC-10002</small></td>
+                <td>Brgy. 1 - Poblacion</td>
+                <td><span class="tag t-cash">AICS Cash</span></td>
+                <td class="amt">₱2,000</td><td class="date">Sep 12, 2026</td>
+                <td><span class="tag s-approved dotted">Approved</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2040</td>
+                <td class="nm"><b>Josefina Castillo</b><small>SC-10007</small></td>
+                <td>Brgy. 5 - Mabini</td>
+                <td><span class="tag t-medical">Medical Assistance</span></td>
+                <td class="amt">₱3,000</td><td class="date">Sep 11, 2026</td>
+                <td><span class="tag s-sched dotted">Scheduled for Payout</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2039</td>
+                <td class="nm"><b>Milagros Ferrer</b><small>SC-10009</small></td>
+                <td>Brgy. 4 - Bagong Silang</td>
+                <td><span class="tag t-nonmon">Non-Monetary Aid</span></td>
+                <td class="amt">Food Pack</td><td class="date">Sep 11, 2026</td>
+                <td><span class="tag s-review dotted">Pending Review</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2038</td>
+                <td class="nm"><b>Carmen Bautista</b><small>SC-10005</small></td>
+                <td>Brgy. 2</td>
+                <td><span class="tag t-cash">AICS Cash</span></td>
+                <td class="amt">₱2,000</td><td class="date">Sep 10, 2026</td>
+                <td><span class="tag s-approved dotted">Approved</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2037</td>
+                <td class="nm"><b>Felicidad Gomez</b><small>SC-10003</small></td>
+                <td>Brgy. 3 - San Roque</td>
+                <td><span class="tag t-medical">Medical Assistance</span></td>
+                <td class="amt">₱1,200</td><td class="date">Sep 9, 2026</td>
+                <td><span class="tag s-disbursed dotted">Disbursed</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2036</td>
+                <td class="nm"><b>Andres Villanueva</b><small>SC-10004</small></td>
+                <td>Brgy. 4 - Bagong Silang</td>
+                <td><span class="tag t-cash">AICS Cash</span></td>
+                <td class="amt">₱2,500</td><td class="date">Sep 9, 2026</td>
+                <td><span class="tag s-review dotted">Pending Review</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+              <tr>
+                <td class="id">AID-2035</td>
+                <td class="nm"><b>Ernesto Macaraeg</b><small>SC-10006</small></td>
+                <td>Brgy. 3 - San Roque</td>
+                <td><span class="tag t-nonmon">Non-Monetary Aid</span></td>
+                <td class="amt">Hygiene Kit</td><td class="date">Sep 8, 2026</td>
+                <td><span class="tag s-disbursed dotted">Disbursed</span></td>
+                <td><a class="btn" href="#">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-page">
+    <div class="login-card">
+
+      <!-- Left: sign-in form -->
+      <section class="login-left">
+        <div class="brand">
+          <div class="seal"></div>
+          <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+        </div>
+
+        <div class="user-icon" aria-hidden="true"></div>
+        <h2>Sign in to your account</h2>
+        <p class="lead">Access your SeniorCare workspace</p>
+
+        <form action="dashboard.html">
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="box"><span aria-hidden="true">👤</span><input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="box"><span aria-hidden="true">🔒</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password"></div>
+          </div>
+          <button class="login-btn" type="submit"><span>Log In</span><b aria-hidden="true">➡️</b></button>
+        </form>
+        <p class="authorized">For authorized MSWDO personnel only.<br>🛡️</p>
+      </section>
+
+      <!-- Right: welcome panel -->
+      <section class="login-right">
+        <div class="chip-lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+        <div class="hero">
+          <h1>Welcome back.</h1>
+          <h2>MSWDO SeniorCare System</h2>
+          <p>A centralized workspace for senior citizen records, assistance, and social pension services.</p>
+        </div>
+        <div class="login-foot">
+          <small>Municipal Social Welfare &amp; Development Office</small>
+          <strong>Municipality of Camaligan</strong>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

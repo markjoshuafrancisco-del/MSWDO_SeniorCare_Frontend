@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senior Citizen Registry | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html" class="active">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Senior Citizen Registry</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="stats-4">
+        <div class="stat c-blue">
+          <div class="ico"></div>
+          <p class="label">Total Registered Seniors</p>
+          <p class="num">3,029</p>
+          <p class="sub">All barangays · FY 2026</p>
+        </div>
+        <div class="stat c-brown">
+          <div class="ico"></div>
+          <p class="label">Indigent Seniors</p>
+          <p class="num">1,515</p>
+          <p class="sub">Priority beneficiaries</p>
+        </div>
+        <div class="stat c-green">
+          <div class="ico"></div>
+          <p class="label">Active Social Pensioners</p>
+          <p class="num">982</p>
+          <p class="sub">DSWD-funded slots</p>
+        </div>
+        <div class="stat c-purple">
+          <div class="ico"></div>
+          <p class="label">Waitlisted Applicants</p>
+          <p class="num">532</p>
+          <p class="sub">5 vacancies currently open</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <div>
+            <h2>Senior Citizen Masterlist</h2>
+            <small>Showing 1–7 of 3,029 registered seniors</small>
+          </div>
+          <a class="btn btn-primary" href="#">+ &nbsp;Register Walk-In Senior</a>
+          <input class="input" type="text" placeholder="Filter by name or ID...">
+          <select class="input-select" aria-label="Category">
+            <option>All Categories</option>
+            <option>Indigent</option>
+            <option>Solo Parent</option>
+          </select>
+          <select class="input-select" aria-label="Status">
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Flagged</option>
+            <option>Pending</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Senior ID</th><th>Full Name</th><th>Barangay</th><th>Age</th>
+                <th>Category</th><th>Date Encoded</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="id">SC-10001</td><td><b>Lourdes Reyes</b></td><td>Brgy. 2 - Sta. Cruz</td><td>72</td>
+                <td><span class="tag t-indigent">Indigent</span></td><td class="date">Jan 15, 2024</td>
+                <td><span class="tag s-active dotted">Active</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10002</td><td><b>Roberto Dela Cruz</b></td><td>Brgy. 1 - Poblacion</td><td>68</td>
+                <td><span class="tag t-indigent">Indigent</span></td><td class="date">Jan 20, 2024</td>
+                <td><span class="tag s-active dotted">Active</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10003</td><td><b>Felicidad Gomez</b></td><td>Brgy. 3 - San Roque</td><td>80</td>
+                <td><span class="tag t-solo">Solo Parent</span></td><td class="date">Feb 2, 2024</td>
+                <td><span class="tag s-flagged dotted">Flagged</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10004</td><td><b>Andres Villanueva</b></td><td>Brgy. 4 - Bagong Silang</td><td>75</td>
+                <td><span class="tag t-indigent">Indigent</span></td><td class="date">Feb 10, 2024</td>
+                <td><span class="tag s-active dotted">Active</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10005</td><td><b>Carmen Bautista</b></td><td>Brgy. 2 - Sta. Cruz</td><td>66</td>
+                <td><span class="tag t-solo">Solo Parent</span></td><td class="date">Sep 15, 2026</td>
+                <td><span class="tag s-pending dotted">Pending</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10006</td><td><b>Ernesto Macaraeg</b></td><td>Brgy. 3 - San Roque</td><td>71</td>
+                <td><span class="tag t-indigent">Indigent</span></td><td class="date">Mar 3, 2024</td>
+                <td><span class="tag s-active dotted">Active</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+              <tr>
+                <td class="id">SC-10007</td><td><b>Josefina Castillo</b></td><td>Brgy. 5 - Mabini</td><td>77</td>
+                <td><span class="tag t-indigent">Indigent</span></td><td class="date">Mar 12, 2024</td>
+                <td><span class="tag s-active dotted">Active</span></td>
+                <td><div class="actions"><a class="btn" href="#">View</a><a class="btn" href="#">Edit</a><a class="link-blue" href="#">QR</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

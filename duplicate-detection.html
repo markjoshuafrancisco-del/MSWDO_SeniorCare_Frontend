@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duplicate Detection Engine | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html" class="active">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Duplicate Detection Engine</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="dup-actions">
+        <a class="pillbtn navy" href="#">Merge Profiles</a>
+        <a class="pillbtn green" href="#">Clear-Different Person</a>
+        <a class="pillbtn red" href="#">Reject Duplicate</a>
+      </div>
+
+      <div class="dup-grid">
+
+        <!-- Left: flagged records -->
+        <aside class="card flagged">
+          <h2>Flagged Records</h2>
+          <p class="sub">3 pending · 0 resolved</p>
+
+          <a class="rec sel" href="#">
+            <div class="row"><span class="code">DUP-001</span><span class="tag s-high">High · 94% match</span></div>
+            <b>Felicidad Gomez</b>
+            <small>Brgy. 3 → Brgy. 1</small>
+            <small>Detected: Sep 15, 2026 · 07:12 AM</small>
+          </a>
+          <a class="rec" href="#">
+            <div class="row"><span class="code">DUP-002</span><span class="tag s-medium">Medium · 78% match</span></div>
+            <b>Pedro Santos</b>
+            <small>Brgy. 2 → Brgy. 4</small>
+            <small>Detected: Sep 14, 2026 · 03:44 PM</small>
+          </a>
+          <a class="rec" href="#">
+            <div class="row"><span class="code">DUP-003</span><span class="tag s-low">Low · 61% match</span></div>
+            <b>Rosario Dela Cruz</b>
+            <small>Brgy. 1 → Brgy. 5</small>
+            <small>Detected: Sep 14, 2026 · 01:22 PM</small>
+          </a>
+        </aside>
+
+        <!-- Right: record comparison -->
+        <section class="card">
+          <div class="compare-head">
+            <div class="row">
+              <h2>Record Comparison — DUP-001</h2>
+              <span class="tag s-high dotted">94% Match Probability</span>
+            </div>
+            <p>Yellow highlighting indicates matched field values requiring resolution</p>
+          </div>
+
+          <div class="cmp">
+            <div class="rcard">
+              <div class="rhead"><span><i></i>Existing Record</span><span class="code">SC-10003</span></div>
+              <div class="rbody">
+                <div class="f"><label>Full Name</label><div class="v">Felicidad Gomez</div></div>
+                <div class="f"><label>Date of Birth</label><div class="v match">Jul 12, 1944 <em>Match</em></div></div>
+                <div class="f"><label>Barangay</label><div class="v">Brgy. 3 - San Roque</div></div>
+                <div class="f"><label>Contact No.</label><div class="v match">09182345678 <em>Match</em></div></div>
+                <div class="f"><label>Date Encoded</label><div class="v">Sep 10, 2026</div></div>
+              </div>
+            </div>
+
+            <div class="rcard incoming">
+              <div class="rhead"><span><i></i>Incoming Walk-In</span><span class="code">SC-10041</span></div>
+              <div class="rbody">
+                <div class="f"><label>Full Name</label><div class="v">Felicidad C. Gomez</div></div>
+                <div class="f"><label>Date of Birth</label><div class="v match">Jul 12, 1944 <em>Match</em></div></div>
+                <div class="f"><label>Barangay</label><div class="v">Brgy. 1 - Poblacion</div></div>
+                <div class="f"><label>Contact No.</label><div class="v match">09182345678 <em>Match</em></div></div>
+                <div class="f"><label>Date Encoded</label><div class="v">Sep 10, 2026</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

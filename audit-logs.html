@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Logs &amp; Reports | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html">Payout Verification</a>
+      <a href="audit-logs.html" class="active">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Audit Logs &amp; Reports</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="seg">
+        <a class="on" href="audit-logs.html">Analytics</a>
+        <a href="audit-trail.html">Audit Trail</a>
+      </div>
+
+      <div class="stats-4">
+        <div class="stat c-blue">
+          <p class="label">Total Budget YTD</p>
+          <p class="num" style="font-size:36px">₱5.43M</p>
+          <p class="sub">FY 2026</p>
+        </div>
+        <div class="stat" style="--c:#16a34a">
+          <p class="label">Disbursed YTD</p>
+          <p class="num" style="font-size:36px">₱4.24M</p>
+          <p class="sub">78.1% utilization</p>
+        </div>
+        <div class="stat c-bright">
+          <p class="label">Beneficiaries Served</p>
+          <p class="num" style="font-size:36px">1,786</p>
+          <p class="sub">Unique seniors</p>
+        </div>
+        <div class="stat" style="--c:#d97706">
+          <p class="label">Aid Transactions</p>
+          <p class="num" style="font-size:36px">2,248</p>
+          <p class="sub">Jan–Sep 2026</p>
+        </div>
+      </div>
+
+      <div class="charts">
+
+        <div class="card chart-card">
+          <h2>Monthly Budget Utilization</h2>
+          <p class="sub">April – September 2026 · ₱000s</p>
+          <div class="chart" role="img" aria-label="Bar chart of allocated vs disbursed budget, April to September">
+            <div class="mo"><em>72%</em><div class="pair"><i class="a" style="height:132px"></i><i class="d" style="height:95px"></i></div><span>Apr</span></div>
+            <div class="mo"><em>75%</em><div class="pair"><i class="a" style="height:137px"></i><i class="d" style="height:102px"></i></div><span>May</span></div>
+            <div class="mo"><em>78%</em><div class="pair"><i class="a" style="height:140px"></i><i class="d" style="height:109px"></i></div><span>Jun</span></div>
+            <div class="mo"><em>81%</em><div class="pair"><i class="a" style="height:143px"></i><i class="d" style="height:115px"></i></div><span>Jul</span></div>
+            <div class="mo"><em>84%</em><div class="pair"><i class="a" style="height:145px"></i><i class="d" style="height:121px"></i></div><span>Aug</span></div>
+            <div class="mo"><em>78%</em><div class="pair"><i class="a" style="height:147px"></i><i class="d" style="height:114px"></i></div><span>Sep</span></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#dbe7fb"></i>Allocated</span>
+            <span><i style="background:#2563eb"></i>Disbursed</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h2>Aid Category Breakdown</h2>
+          <p class="sub">2,248 total transactions YTD</p>
+
+          <div class="cat" style="--bc:#2563eb">
+            <div class="row"><b><i></i>Medical Assistance</b><span>982 · 44%</span></div>
+            <div class="bar" style="--w:100%"><span></span></div>
+          </div>
+          <div class="cat" style="--bc:#1e3a8a">
+            <div class="row"><b><i></i>Emergency Cash (AICS)</b><span>756 · 34%</span></div>
+            <div class="bar" style="--w:77%"><span></span></div>
+          </div>
+          <div class="cat" style="--bc:#93c5fd">
+            <div class="row"><b><i></i>Non-Monetary Aid</b><span>510 · 22%</span></div>
+            <div class="bar" style="--w:47%"><span></span></div>
+          </div>
+
+          <div class="rate">
+            <div class="row"><span>Budget Utilization Rate</span><strong>78.1%</strong></div>
+            <div class="bar" style="--bc:#1e40af;--lt:#e5e7eb;--w:78%;height:12px"><span></span></div>
+            <p>₱4.24M disbursed of ₱5.43M allocated YTD</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

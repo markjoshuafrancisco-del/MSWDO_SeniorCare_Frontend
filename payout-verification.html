@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payout Verification | MSWDO SeniorCare System</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal"></div>
+      <div><strong>MSWDO</strong><span>SeniorCare System</span></div>
+    </div>
+    <div class="lgu"><small>LOCAL GOVERNMENT UNIT</small><strong>Municipality of Camaligan</strong></div>
+    <p class="nav-label">MAIN NAVIGATION</p>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="senior-registry.html">Senior Registry <span class="count">3,029</span></a>
+      <a href="duplicate-detection.html">Duplicate Detection <span class="badge-orange">3</span></a>
+      <a href="assistance.html">Assistance &amp; AICS</a>
+      <a href="social-pension.html">Social Pension</a>
+      <a href="payout-verification.html" class="active">Payout Verification</a>
+      <a href="audit-logs.html">Audit Logs</a>
+    </nav>
+    <a class="logout" href="logout.html">Log out</a>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>Payout Verification</h1>
+      <div class="tools">
+        <input class="search" type="text" placeholder="Search by Senior ID, Name, or Barangay">
+        <select class="select" aria-label="Barangay filter">
+          <option>All Barangays</option>
+          <option>Brgy. 1 - Poblacion</option>
+          <option>Brgy. 2 - Sta. Cruz</option>
+          <option>Brgy. 3 - San Roque</option>
+          <option>Brgy. 4 - Bagong Silang</option>
+          <option>Brgy. 5 - Mabini</option>
+        </select>
+        <span class="pill-sms"><i></i>SMS Online</span>
+        <span class="bell" aria-label="Notifications">🔔<i class="dot"></i></span>
+        <div class="user"><div class="avatar"></div><div><b>Maria</b><small>MSWDO STAFF</small></div><span>▾</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="stats-4">
+        <div class="stat c-blue">
+          <p class="label">In Queue Today</p>
+          <p class="num" style="font-size:32px">5</p>
+          <p class="sub">Sep 15, 2026</p>
+        </div>
+        <div class="stat c-ok">
+          <p class="label">Verified</p>
+          <p class="num" style="font-size:32px">1</p>
+          <p class="sub">Cash released</p>
+        </div>
+        <div class="stat c-bright">
+          <p class="label">In Progress</p>
+          <p class="num" style="font-size:32px">1</p>
+          <p class="sub">Currently scanning</p>
+        </div>
+        <div class="stat c-orange">
+          <p class="label">Total Payout</p>
+          <p class="num" style="font-size:32px">₱12,000</p>
+          <p class="sub">Today's release</p>
+        </div>
+      </div>
+
+      <div class="pay">
+
+        <!-- Left: QR scanner -->
+        <div class="card scanner">
+          <h2>QR Code Scanner</h2>
+          <p class="help">Scan beneficiary QR code or enter Transaction ID manually to verify identity.</p>
+          <div class="scan">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div><strong>POSITION QR CODE</strong><small>within the frame</small></div>
+          </div>
+          <form class="verify-row" action="payout-verification.html">
+            <input type="text" name="txn" placeholder="QR-SC10001-2026-A4B9 or Transaction ID...">
+            <button class="btn btn-navy" type="submit">Verify</button>
+          </form>
+        </div>
+
+        <!-- Right: today's queue -->
+        <div class="card queue">
+          <h2>Today's Payout Queue</h2>
+          <p class="sub">Sep 15, 2026 · Cash Release Day</p>
+
+          <div class="q done">
+            <div class="no">✓</div>
+            <div class="who"><b>Roberto Dela Cruz</b><small>SC-10002 · ₱2,000</small></div>
+            <div class="when"><span class="tag s-verified">Verified</span><small>09:15 AM</small></div>
+          </div>
+          <div class="q sel">
+            <div class="no">2</div>
+            <div class="who"><b>Lourdes Reyes</b><small>SC-10001 · ₱2,000</small></div>
+            <div class="when"><span class="tag s-progress">In Progress</span><small>09:42 AM</small></div>
+          </div>
+          <div class="q">
+            <div class="no">3</div>
+            <div class="who"><b>Andres Villanueva</b><small>SC-10004 · ₱3,500</small></div>
+            <div class="when"><span class="tag s-queued">Queued</span><small>—</small></div>
+          </div>
+          <div class="q">
+            <div class="no">4</div>
+            <div class="who"><b>Ernesto Macaraeg</b><small>SC-10006 · ₱2,000</small></div>
+            <div class="when"><span class="tag s-queued">Queued</span><small>—</small></div>
+          </div>
+          <div class="q">
+            <div class="no">5</div>
+            <div class="who"><b>Milagros Ferrer</b><small>SC-10009 · ₱2,500</small></div>
+            <div class="when"><span class="tag s-queued">Queued</span><small>—</small></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
