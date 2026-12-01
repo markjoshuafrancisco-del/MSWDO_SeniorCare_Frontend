@@ -69,6 +69,10 @@ The refined prototype includes:
 - Semantic role and label information for the official seal.
 - CSV export and working table filters for testing task completion.
 - Reduced-motion support for users who enable that operating-system preference.
+- Static rendered-page contrast scan across 11 HTML pages found and corrected low-contrast text in muted labels, amber status tags, queued labels, sidebar counts, notification badges, and success indicators. The checked default page states have no detected normal-text pair below 4.5:1; this does not cover every dynamic state, image, or browser configuration.
+- Browser spot checks confirmed the skip link is first in keyboard order on login, the account menu opens with Arrow Down and restores focus on Escape, and a dialog opens and closes with Escape. Full keyboard-only completion across every page remains unverified.
+- Lighthouse 13.6.0 accessibility-only mobile audits scored 100/100 on all 11 static pages locally; the JSON and sample HTML report are in `audit-reports/`. This is not a performance score or a scan of the published deployment.
+- WAVE and NVDA/VoiceOver screen-reader testing have not been performed or documented. Do not claim those tests passed without saved evidence.
 
 ## Documentation
 
