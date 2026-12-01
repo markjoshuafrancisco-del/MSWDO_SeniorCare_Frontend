@@ -43,6 +43,7 @@
 
   const openDialog = (dialog) => {
     if (!dialog) return;
+    dialog._previousFocus = document.activeElement;
     dialog.hidden = false;
     document.body.classList.add("dialog-open");
     dialog.querySelector("[data-dialog-close], input, button")?.focus();
@@ -52,6 +53,7 @@
     if (!dialog) return;
     dialog.hidden = true;
     document.body.classList.remove("dialog-open");
+    if (dialog._previousFocus instanceof HTMLElement) dialog._previousFocus.focus();
   };
 
   const makeDialog = (id, title, description, body) => {
@@ -74,7 +76,25 @@
       if (event.target === dialog || event.target.closest("[data-dialog-close]")) closeDialog(dialog);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !dialog.hidden) closeDialog(dialog);
+      if (dialog.hidden) return;
+      if (event.key === "Escape") {
+        closeDialog(dialog);
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = [...dialog.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])")]
+          .filter((element) => !element.hidden && element.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
     return dialog;
   };
@@ -90,6 +110,102 @@
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  const skipLink = document.createElement("a");
+  skipLink.className = "skip-link";
+  skipLink.href = "#main-content";
+  skipLink.textContent = "Skip to main content";
+  document.body.prepend(skipLink);
+
+  const main = document.querySelector(".main") || document.querySelector("main");
+  if (main) {
+    if (!main.id) main.id = "main-content";
+    main.setAttribute("tabindex", "-1");
+  }
+
+  document.querySelectorAll(".seal").forEach((seal) => {
+    seal.setAttribute("role", "img");
+    seal.setAttribute("aria-label", "Official seal of the Municipality of Camaligan");
+  });
+
+  document.querySelectorAll("input[type='search'], input.search").forEach((input) => {
+    if (!input.getAttribute("aria-label")) {
+      input.setAttribute("aria-label", input.placeholder || "Search");
+    }
+  });
+
+  document.querySelectorAll("select").forEach((select) => {
+    if (!select.getAttribute("aria-label") && !select.getAttribute("aria-labelledby")) {
+      const label = select.closest("label");
+      if (!label) select.setAttribute("aria-label", "Filter options");
+    }
+  });
+
+  const searchInput = document.querySelector(".topbar .search");
+  const barangayFilter = document.querySelector(".topbar .select");
+  if (searchInput || barangayFilter) {
+    const applyPageFilters = () => {
+      const search = (searchInput?.value || "").trim().toLowerCase();
+      const barangay = barangayFilter?.value || "All Barangays";
+      const rows = document.querySelectorAll(".tbl tbody tr");
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const matchesSearch = !search || text.includes(search);
+        const matchesBarangay = barangay === "All Barangays" || text.includes(barangay.toLowerCase());
+        const visible = matchesSearch && matchesBarangay;
+        row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      let status = document.querySelector(".filter-status");
+      if (!status) {
+        status = document.createElement("p");
+        status.className = "filter-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        document.querySelector(".content")?.prepend(status);
+      }
+      if (search || barangay !== "All Barangays") {
+        status.textContent = `${visibleCount} matching result${visibleCount === 1 ? "" : "s"} found.`;
+      } else {
+        status.textContent = "";
+      }
+    };
+    searchInput?.addEventListener("input", applyPageFilters);
+    barangayFilter?.addEventListener("change", applyPageFilters);
+  }
+
+  const loginForm = document.querySelector(".login-left form");
+  if (loginForm) {
+    loginForm.querySelectorAll("input").forEach((input) => input.required = true);
+    let loginStatus = loginForm.querySelector(".login-status");
+    if (!loginStatus) {
+      loginStatus = document.createElement("p");
+      loginStatus.className = "login-status";
+      loginStatus.setAttribute("role", "alert");
+      loginStatus.setAttribute("aria-live", "assertive");
+      loginForm.append(loginStatus);
+    }
+    loginForm.addEventListener("submit", (event) => {
+      const requiredInputs = [...loginForm.querySelectorAll("input[required]")];
+      const missing = requiredInputs.filter((input) => !input.value.trim());
+      if (missing.length) {
+        event.preventDefault();
+        requiredInputs.forEach((input) => {
+          input.setAttribute("aria-invalid", String(!input.value.trim()));
+        });
+        const names = missing.map((input) => {
+          const label = document.querySelector(`label[for="${input.id}"]`);
+          return label?.textContent.trim() || input.name;
+        }).join(" and ");
+        loginStatus.textContent = `Please enter ${names}.`;
+        missing[0].focus();
+        return;
+      }
+      requiredInputs.forEach((input) => input.removeAttribute("aria-invalid"));
+      loginStatus.textContent = "";
+    });
+  }
 
   const surveyQuestions = [
     "I think that I would like to use this system frequently.",
@@ -154,6 +270,8 @@
     const menu = document.createElement("div");
     menu.className = "account-menu";
     menu.hidden = true;
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", "Account menu");
     menu.innerHTML = `
       <div class="account-identity"><strong>Maria Santos</strong><small>maria.santos@camaligan.gov.ph</small></div>
       <button type="button" class="account-survey"><small>System Usability Scale (SUS) Evaluation</small></button>
@@ -184,6 +302,18 @@
       if (!user.contains(event.target) && !menu.contains(event.target)) {
         menu.hidden = true;
         user.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        menu.hidden = true;
+        user.setAttribute("aria-expanded", "false");
+        user.focus();
+      }
+      if (event.key === "ArrowDown" && !menu.hidden) {
+        event.preventDefault();
+        const firstAction = menu.querySelector("button, a");
+        firstAction?.focus();
       }
     });
   });

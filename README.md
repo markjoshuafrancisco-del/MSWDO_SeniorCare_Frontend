@@ -55,6 +55,21 @@ The MSWDO / Camaligan seal is shown as a colored placeholder circle. To use the 
 - Assistance tabs filter the table; new applications can be added in the current browser session. Audit Trail supports filtering and CSV export.
 - This is a front-end prototype. Do not enter real senior personal data; local browser storage is not a substitute for a secure backend or a shared database.
 
+## Accessibility and usability refinements
+
+The refined prototype includes:
+
+- A skip-to-main-content link for keyboard users.
+- Visible keyboard focus states and high-contrast selected controls.
+- Accessible labels for search fields, barangay filters, and the account menu.
+- A keyboard-operable account menu with Escape and Arrow Down support.
+- Modal focus trapping, Escape-to-close behavior, and focus restoration.
+- Clear login error messages, invalid-field states, and focus on the first missing field.
+- Live status messages for search results and saved/created records.
+- Semantic role and label information for the official seal.
+- CSV export and working table filters for testing task completion.
+- Reduced-motion support for users who enable that operating-system preference.
+
 ## Documentation
 
 - `PROMPTS.md` lists the AI prompts used to produce the code.

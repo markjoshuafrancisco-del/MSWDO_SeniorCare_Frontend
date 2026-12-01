@@ -64,6 +64,18 @@ Documentation of the AI prompts used in this project (required for the Git repos
 
 **What I did with the output:** Kept the prompt history and clarified the current front-end technologies.
 
+---
+
+## Prompt 6: Prepare the final coded design for HCI and accessibility evaluation
+
+**Prompt:**
+> paki ayos yung dapat ayusin sa code dito sa fina;
+> *(provided the HCI final presentation template and rubric, including UCD, usability testing, POUR principles, Lighthouse/WAVE-style audits, and before-and-after comparison)*
+
+**Output received:** Added accessibility and usability refinements to the shared JavaScript and CSS: a skip link, visible focus states, keyboard account-menu controls, modal focus trapping/restoration, labeled controls, search and barangay filtering with live result counts, login validation, accessible seal labeling, reduced-motion support, and working table actions.
+
+**What I did with the output:** Tested login validation, top-bar filters, account-menu behavior, assistance tabs and modal close behavior, and audit filtering in the browser. Updated the README to document the refinements.
+
 Copy this template for every new prompt you use (for example, when asking for changes or fixes):
 
 ```
