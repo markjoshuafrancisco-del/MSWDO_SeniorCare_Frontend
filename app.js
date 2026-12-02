@@ -204,6 +204,8 @@
       }
       requiredInputs.forEach((input) => input.removeAttribute("aria-invalid"));
       loginStatus.textContent = "";
+      event.preventDefault();
+      window.location.assign(loginForm.action);
     });
   }
 
@@ -409,9 +411,107 @@
       }
       renderSenior(senior);
       updateRegistryCount();
+      applyRegistryFilters();
       closeDialog(registerDialog);
       form.reset();
       showNotice(`${senior.name} registered as ${senior.id}.`);
+    });
+
+    const registryTable = document.querySelector(".card-head + .table-wrap .tbl");
+    const registrySearch = document.querySelector(".card-head .input");
+    const registryFilters = [...document.querySelectorAll(".card-head .input-select")];
+    if (registryTable && registrySearch && registryFilters.length >= 2) {
+      const summary = document.querySelector(".card-head small");
+      const applyRegistryFilters = () => {
+        const query = registrySearch.value.trim().toLowerCase();
+        const category = registryFilters[0].value.toLowerCase();
+        const status = registryFilters[1].value.toLowerCase();
+        const rows = [...registryTable.querySelectorAll("tbody tr")];
+        let visibleCount = 0;
+        rows.forEach((row) => {
+          const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
+          const matchesCategory = category === "all categories" || row.cells[4]?.textContent.toLowerCase().includes(category);
+          const matchesStatus = status === "all status" || row.cells[6]?.textContent.toLowerCase().includes(status);
+          row.hidden = !(matchesQuery && matchesCategory && matchesStatus);
+          if (!row.hidden) visibleCount += 1;
+        });
+        if (summary) {
+          const total = 3029 + storage.read("mswdo-seniors", []).length;
+          summary.textContent = query || category !== "all categories" || status !== "all status"
+            ? `Showing ${visibleCount} matching ${visibleCount === 1 ? "senior" : "seniors"} of ${total.toLocaleString()} registered seniors`
+            : `Showing 1–${rows.length} of ${total.toLocaleString()} registered seniors`;
+        }
+      };
+      registrySearch.addEventListener("input", applyRegistryFilters);
+      registryFilters.forEach((filter) => filter.addEventListener("change", applyRegistryFilters));
+    }
+  }
+
+  const duplicatePage = document.querySelector(".dup-grid");
+  if (duplicatePage) {
+    const records = [...duplicatePage.querySelectorAll(".flagged .rec")];
+    const comparison = duplicatePage.querySelector(".cmp");
+    const title = duplicatePage.querySelector(".compare-head h2");
+    const matchTag = duplicatePage.querySelector(".compare-head .tag");
+    const detailMessage = document.createElement("p");
+    detailMessage.className = "sub duplicate-detail-message";
+    detailMessage.hidden = true;
+    duplicatePage.querySelector(".compare-head").append(detailMessage);
+    const counts = duplicatePage.querySelector(".flagged > .sub");
+    let resolvedCount = 0;
+    let selectedRecord = records.find((record) => record.classList.contains("sel")) || records[0];
+
+    records.forEach((record) => {
+      record.addEventListener("click", (event) => {
+        event.preventDefault();
+        records.forEach((item) => item.classList.toggle("sel", item === record));
+        selectedRecord = record;
+        const id = record.querySelector(".code")?.textContent.trim();
+        const scoreTag = record.querySelector(".tag");
+        const score = scoreTag?.textContent.trim();
+        title.textContent = `Record Comparison — ${id}`;
+        matchTag.textContent = score || "Flagged for review";
+        matchTag.className = `${scoreTag?.className || "tag"} dotted`;
+        const hasComparison = id === "DUP-001";
+        comparison.hidden = !hasComparison;
+        detailMessage.hidden = hasComparison;
+        detailMessage.textContent = hasComparison
+          ? ""
+          : "Detailed profile comparison is not available for this sample record.";
+      });
+    });
+
+    document.querySelectorAll(".dup-actions .pillbtn").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (!selectedRecord || selectedRecord.dataset.resolved === "true") {
+          showNotice("Select a pending duplicate record before resolving it.");
+          return;
+        }
+        const id = selectedRecord.querySelector(".code")?.textContent.trim() || "record";
+        selectedRecord.dataset.resolved = "true";
+        selectedRecord.classList.add("resolved");
+        selectedRecord.setAttribute("aria-label", `${id}, resolved using ${button.textContent.trim()}`);
+        const badge = selectedRecord.querySelector(".tag");
+        if (badge) {
+          badge.textContent = "Resolved";
+          badge.className = "tag s-approved";
+        }
+        selectedRecord.remove();
+        records.splice(records.indexOf(selectedRecord), 1);
+        resolvedCount += 1;
+        selectedRecord = records[0] || null;
+        if (counts) counts.textContent = `${records.length} pending · ${resolvedCount} resolved`;
+        if (selectedRecord) {
+          selectedRecord.click();
+        } else {
+          comparison.hidden = true;
+          detailMessage.hidden = true;
+          title.textContent = "All flagged records resolved";
+          matchTag.textContent = "No pending duplicates";
+        }
+        showNotice(`${id} resolved using ${button.textContent.trim()}.`);
+      });
     });
   }
 
@@ -529,6 +629,54 @@
     exportButton.addEventListener("click", () => {
       const rows = [...auditTable.querySelectorAll("tr")].filter((row) => !row.hidden);
       downloadCsv("mswdo-audit-trail.csv", rows);
+    });
+  }
+
+  const payoutForm = document.querySelector(".verify-row");
+  if (payoutForm) {
+    const transactionInput = payoutForm.querySelector("input[name='txn']");
+    const payoutRows = [...document.querySelectorAll(".queue .q")];
+    payoutForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const transaction = transactionInput.value.trim();
+      if (!transaction) {
+        showNotice("Enter a Transaction ID or beneficiary QR code to verify a payout.");
+        transactionInput.focus();
+        return;
+      }
+      const seniorId = transaction.match(/SC-?\d+/i)?.[0]?.replace(/^SC-?/i, "SC-").toUpperCase();
+      const row = payoutRows.find((item) => {
+        const queuedId = item.querySelector(".who small")?.textContent.match(/SC-\d+/i)?.[0]?.toUpperCase();
+        return seniorId && queuedId === seniorId;
+      });
+      if (!row) {
+        showNotice("No matching payout was found in today's queue. Check the ID and try again.");
+        return;
+      }
+      if (row.querySelector(".s-verified")) {
+        showNotice("This payout has already been verified.");
+        return;
+      }
+      const wasInProgress = Boolean(row.querySelector(".s-progress"));
+      const status = row.querySelector(".when .tag");
+      const time = row.querySelector(".when small");
+      const number = row.querySelector(".no");
+      if (status) {
+        status.className = "tag s-verified";
+        status.textContent = "Verified";
+      }
+      if (time) {
+        time.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      }
+      if (number) number.textContent = "✓";
+      row.classList.remove("sel");
+      row.classList.add("done");
+      const stats = [...document.querySelectorAll(".stats-4 .stat .num")];
+      if (stats[0]) stats[0].textContent = String(Math.max(0, Number(stats[0].textContent) - 1));
+      if (stats[1]) stats[1].textContent = String(Number(stats[1].textContent) + 1);
+      if (wasInProgress && stats[2]) stats[2].textContent = String(Math.max(0, Number(stats[2].textContent) - 1));
+      transactionInput.value = "";
+      showNotice(`${seniorId} payout verified.`);
     });
   }
 

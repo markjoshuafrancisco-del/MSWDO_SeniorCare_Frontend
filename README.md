@@ -50,8 +50,10 @@ The MSWDO / Camaligan seal is shown as a colored placeholder circle. To use the 
 ## Notes
 
 - All names, IDs, and amounts are sample data for the prototype.
+- The login is a presentation-only gate: any non-empty username and password opens the dashboard. It does not authenticate users, and the credentials are not sent to a server.
 - The account menu opens a ten-question SUS evaluation and provides a switch to the view-only dashboard.
-- The registry includes a walk-in registration form, and social pension tabs support masterlist, queue, history, slot-holder, promote, and report-export interactions.
+- The registry includes search, category/status filters, and a walk-in registration form. Duplicate review supports selecting and resolving sample flags; payout verification matches a transaction or QR-formatted ID to today's queue.
+- Social pension tabs support masterlist, queue, history, slot-holder, promote, and report-export interactions.
 - Assistance tabs filter the table; new applications can be added in the current browser session. Audit Trail supports filtering and CSV export.
 - This is a front-end prototype. Do not enter real senior personal data; local browser storage is not a substitute for a secure backend or a shared database.
 
